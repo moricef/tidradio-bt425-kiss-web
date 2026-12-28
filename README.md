@@ -9,7 +9,7 @@ The page offers the latest version, 1.6, and the way back to the original. Over 
 copy of the original right after the installation: keep that file.
 
 The image in `firmware/` contains Telink's Bluetooth library, for which Telink states no licence, with its startup check
-modified. We have asked Telink about it; the image is not covered by the Apache licence and may have to be withdrawn.
+modified. We have asked Telink about it; the image is not covered by the Apache licence.
 
 Experimental: tested on one adapter, with Chromium on Linux only. A firmware that installs but doesn't start can only be
 repaired by opening the case. No warranty.
