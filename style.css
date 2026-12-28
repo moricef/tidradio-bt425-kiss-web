@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: MIT */
+/* Copyright (c) 2026 The PACKET/P Authors */
+/* What Bootstrap doesn't have */
+[hidden] { display: none !important; }
+.page { max-width: 44rem; }
+#photo { width: 10rem; height: auto; }
+.version { display: grid; grid-template-columns: 7.5rem 4.5rem 5.5rem 1fr; align-items: center; min-height: 2.375rem; }
+.version .d { color: var(--bs-secondary-color); font-size: .875em; }
+.version:disabled { opacity: .65; }
+.dropdown-item.version { padding: .375rem .75rem; cursor: pointer; }
+.dropdown-item.chosen { font-weight: 600; }
+.dropdown-item:focus { background: var(--bs-tertiary-bg); outline: 2px solid var(--bs-primary); outline-offset: -2px; }
+@media (max-width: 30rem) { .version { grid-template-columns: 7.5rem 1fr; } .version .d { grid-area: 2 / 1; } .version .d:empty, .version .p:empty { display: none; } .version .p { grid-column: 2; } }
+.card-header.h5 { margin: 0; }
+dd { overflow-wrap: anywhere; }
+summary { cursor: pointer; }
+#log { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 20rem; overflow-y: auto; }
+#steps li::before { content: "○"; display: inline-block; width: 1.75rem; }
+#steps li.now::before { content: "▸"; } #steps li.done::before { content: "✓"; } #steps li.fail::before { content: "✕"; }
+#steps li:not([class~=now], [class~=done], [class~=fail]) { color: var(--bs-secondary-color); }
+#steps li.now { font-weight: 600; } #steps li.done::before { color: var(--bs-success-text-emphasis); } #steps li.fail { color: var(--bs-danger-text-emphasis); }
+.btn-outline-secondary { --bs-btn-color: var(--bs-body-color); --bs-btn-disabled-color: var(--bs-body-color); }   /* readable on dark */

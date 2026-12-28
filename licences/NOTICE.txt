@@ -1,0 +1,13 @@
+KISS firmware for the TIDRADIO KIT BT425: licences of this page
+===============================================================
+
+This page: Apache License 2.0, see Apache-2.0.txt. Source: https://github.com/moricef/tidradio-bt425-kiss-web
+Layout, style.css, theme.js and the step list come from PACKET/P's tidradio-bl1-kiss, changed for this adapter.
+  Copyright (c) 2026 The PACKET/P Authors. MIT licence, see PACKET-P-MIT.txt.
+  Source: https://github.com/PACKET-P/tidradio-bl1-kiss
+Bootstrap (style): Copyright 2011-2026 The Bootstrap Authors. MIT licence, see ../vendor/bootstrap/LICENSE.
+
+Firmware images, where a copy of this page offers them, contain Telink's Bluetooth library (liblt_8208.a, from
+https://github.com/telink-semi/tc_ble_simple_sdk), for which Telink states no licence, with its startup check modified.
+
+This project isn't connected with or endorsed by TIDRADIO, Telink or PACKET/P.

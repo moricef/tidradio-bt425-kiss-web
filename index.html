@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: Apache-2.0 AND MIT -->
+<!-- Layout from PACKET/P's tidradio-bl1-kiss, Copyright (c) 2026 The PACKET/P Authors, MIT: licences/PACKET-P-MIT.txt. Changed for the Telink adapter. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>KISS firmware for the TIDRADIO KIT BT425</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="js/theme.js"></script>
+</head>
+<body class="bg-body-tertiary">
+<nav class="navbar bg-primary" data-bs-theme="dark"><div class="container page"><span class="navbar-brand mb-0">BT425 KISS</span></div></nav>
+<main class="container page py-4">
+  <h1 class="h2">KISS firmware for the TIDRADIO KIT BT425</h1>
+  <p>Adds KISS over BLE to the Telink version of the TIDRADIO KIT (model BT425, firmware LT807). For the JieLi version, use <a href="https://packet-p.github.io/tidradio-bl1-kiss/">PACKET/P's page</a>.</p>
+  <div class="alert alert-warning"><strong>Experimental.</strong> Tested on one adapter only. A firmware that installs but doesn't start can only be repaired by opening the case. Use at your own risk.</div>
+  <div class="alert alert-danger" id="unsupported" hidden>This browser can't use Bluetooth. Open this page in Chrome or Edge on a computer or an Android phone.</div>
+  <div class="alert alert-info" id="demo" hidden>Demo: this is a simulated adapter. Nothing real is changed.</div>
+
+  <div class="alert alert-info" id="nofirmware" hidden><strong>The firmware can't be downloaded here yet.</strong> It contains Telink's Bluetooth library, whose licence is unclear: we have asked Telink. Until then this page only installs a file you already have. You can <a href="?demo">try it with a simulated adapter</a>.</div>
+
+  <section class="card mb-3" aria-labelledby="h-unit">
+    <h2 class="card-header h5" id="h-unit">Status</h2>
+    <div class="card-body">
+      <p id="hint">Switch the adapter on (blue LED) and close any other app using it. Then click Connect and choose “TIDRADIO KIT” or “K1 KISS”.</p>
+      <dl class="row mb-2" id="info" hidden></dl>
+      <button id="connect" class="btn btn-primary">Connect</button>
+    </div>
+  </section>
+
+  <section class="card mb-3" id="firmware" aria-labelledby="h-fw" hidden>
+    <h2 class="card-header h5" id="h-fw">Firmware</h2>
+    <div class="card-body">
+      <div class="mb-3" id="versions" hidden>
+        <label class="form-label" for="version">Version</label>
+        <select class="form-select" id="version"></select>
+      </div>
+      <p id="what"></p>
+      <div class="d-flex flex-wrap gap-2">
+        <button id="install" class="btn btn-primary"></button>
+        <button id="backup" class="btn btn-primary">Save the original firmware</button>
+        <button id="choose" class="btn btn-outline-secondary">Install from a file…</button>
+        <button id="restore" class="btn btn-outline-secondary">Put the original back…</button>
+        <input id="file" type="file" accept=".bin" aria-label="Firmware file" hidden>
+      </div>
+    </div>
+  </section>
+
+  <section class="card mb-3" id="work" aria-labelledby="h-work" hidden>
+    <h2 class="card-header h5" id="h-work"></h2>
+    <ol class="list-group list-group-flush" id="steps"></ol>
+    <div class="card-body">
+      <div class="progress mb-3" id="bar" role="progressbar" aria-labelledby="h-work" aria-valuemin="0" aria-valuemax="100" hidden><div class="progress-bar"></div></div>
+      <p id="keep" hidden>Keep this page open and the adapter switched on.</p>
+      <div class="alert alert-info" id="press" role="status" hidden>
+        With the blue LED on, hold the adapter's button for 3 seconds, until the LED blinks, then release it.
+        <button id="blinks" class="btn btn-primary d-block mt-2" hidden>The LED is blinking</button>
+      </div>
+      <div id="save" hidden>
+        <p>The original firmware is in your downloads as <strong id="fname"></strong>. <strong>It is the only way back to it.</strong> Keep the file. It is the manufacturer's: don't publish it.</p>
+        <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="have"><label class="form-check-label" for="have">I have checked that the file is there</label></div>
+        <div class="d-flex flex-wrap gap-2"><button id="go" class="btn btn-primary" disabled>Finish</button><button id="again" class="btn btn-outline-secondary">Save it again</button><button id="later" class="btn btn-outline-secondary">Later</button></div>
+        <p class="form-text mb-0">“Finish” removes the copy from the adapter, which makes room for later updates.</p>
+      </div>
+      <div id="result" role="status"></div>
+    </div>
+  </section>
+
+  <form class="card mb-3" id="settings" aria-labelledby="h-set" hidden>
+    <h2 class="card-header h5" id="h-set">Settings</h2>
+    <div class="card-body">
+      <div class="mb-3">
+        <label class="form-label" for="name">Name</label>
+        <input class="form-control" id="name" maxlength="18" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="baud">Baud rate</label>
+        <select class="form-select" id="baud" aria-describedby="d-baud"></select>
+        <div class="form-text" id="d-baud">Must match the radio.</div>
+      </div>
+      <div class="d-flex flex-wrap gap-3 align-items-center"><button class="btn btn-primary">Save settings</button><span id="saved" role="status"></span></div>
+    </div>
+  </form>
+
+  <details class="card mb-3"><summary class="card-header">Log</summary><div class="card-body"><button id="copy" class="btn btn-sm btn-outline-secondary mb-2">Copy</button><pre id="log" class="small mb-0"></pre></div></details>
+  <footer class="small"><a href="https://github.com/moricef/tidradio-bt425-kiss-web">Source of this page</a> · <a href="licences/NOTICE.txt">Licences</a></footer>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
