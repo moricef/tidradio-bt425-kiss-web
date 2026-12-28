@@ -14,7 +14,7 @@ export function fakeImage(kind, version = "1.5", size = kind === "original" ? OR
 
 export class FakeKit {
   constructor(image, { ms = 0, window = 0, drop = -1, gaps = 0, queued = false } = {}) {
-    Object.assign(this, { image: inspect(image), other: null, ms, seconds: window, drop, gaps, queued, set: { name: "K1 KISS", baud: 38400 }, sent: 0 });
+    Object.assign(this, { image: inspect(image), other: null, ms, seconds: window, drop, gaps, queued, set: { name: "K1 KISS", baud: 38400, off: 60 }, sent: 0 });
   }
   get name() { return this.image.kind === "original" ? "TIDRADIO KIT" : this.set.name; }
   wait() { return this.ms ? new Promise(r => setTimeout(r, this.ms)) : Promise.resolve(); }
@@ -65,6 +65,8 @@ export class FakeKit {
     if (c === "AT+BAUD?") return ok(`+BAUD: ${this.set.baud}bps`);
     if (c.startsWith("AT+NAME=")) { this.set.name = c.slice(8); return ok(); }
     if (c.startsWith("AT+BAUD=")) { this.set.baud = { 2: 9600, 4: 19200, 5: 38400, 6: 57600, 7: 115200 }[c.slice(8)]; return ok(); }
+    if (i.version >= "1.6" && c === "AT+AUTOOFF?") return ok(`+AUTOOFF: ${this.set.off}`);
+    if (i.version >= "1.6" && c.startsWith("AT+AUTOOFF=")) { this.set.off = Number(c.slice(11)); return ok(); }
     if (c === "AT+RST") { ok(); return this.link.close(); }
     if (timed && c === "AT+OTA?") return ok(`+OTA: ${this.seconds},${this.other ? 1 : 0}`);
     if (timed && this.other && c === "AT+FREE") { this.other = null; ok(); return this.link.close(); }

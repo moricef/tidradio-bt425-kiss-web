@@ -5,6 +5,7 @@ export const BAUDS = { 9600: 2, 19200: 4, 38400: 5, 57600: 6, 115200: 7 };
 // BlueZ keeps the services of the previous firmware in its cache, and a page can't clear it.
 const LINUX = /Linux/.test(globalThis.navigator?.userAgent ?? "") && !/Android/.test(navigator.userAgent) ?
   " On Linux, first make the computer forget the adapter: “bluetoothctl devices” gives its address, then “bluetoothctl remove ADDRESS”." : "";
+export const AUTO_OFF = { 0: "Never", 10: "10 minutes", 30: "30 minutes", 60: "1 hour", 120: "2 hours" };
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 export class Kit {
@@ -38,9 +39,10 @@ export class Kit {
     const link = await this.open(tries), ask = async c => (await link.at(c)).split(": ").slice(1).join(": ").trim();
     const version = await ask("AT+GMR"), kiss = /^K1 KISS ([\d.]+)/.exec(version)?.[1] ?? null;
     const original = !kiss && /LT807/.test(version) && link.model === "BT425";
-    const info = { version, kiss, original, known: !!kiss || original, kept: false, timed: false, name: this.device.name, baud: null };
+    const info = { version, kiss, original, known: !!kiss || original, kept: false, timed: false, name: this.device.name, baud: null, autoOff: null };
     if (kiss) {
       info.name = await ask("AT+NAME?"); info.baud = parseInt(await ask("AT+BAUD?"), 10);
+      try { info.autoOff = parseInt(await ask("AT+AUTOOFF?"), 10); } catch (e) { if (!e.refused) throw e; }     // before 1.6
       const w = await this.window(); info.timed = w !== null; info.kept = !!w?.kept;
     }
     return this.info = info;
@@ -100,14 +102,15 @@ export class Kit {
   }
   free() { return this.restart("AT+FREE"); }
 
-  async settings({ name, baud }) {
-    const link = await this.open(), i = this.info; let changed = false;
+  async settings({ name, baud, autoOff = null }) {
+    const link = await this.open(), i = this.info; let changed = false, now = false;
     if (name !== i.name) {
       if (!/^[ -~]{1,18}$/.test(name)) throw new Error("The name must have 1 to 18 plain characters.");
       await link.at(`AT+NAME=${name}`); changed = true;
     }
     if (baud !== i.baud) { await link.at(`AT+BAUD=${BAUDS[baud]}`); changed = true; }
+    if (autoOff !== null && i.autoOff !== null && autoOff !== i.autoOff) { await link.at(`AT+AUTOOFF=${autoOff}`); i.autoOff = autoOff; now = true; }
     if (changed) await this.restart("AT+RST");
-    return changed;
+    return changed || now;
   }
 }

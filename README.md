@@ -5,11 +5,11 @@
 Installs KISS over BLE firmware on the Telink version of the TIDRADIO Bluetooth programming adapter, saves its original
 firmware and puts it back, over Bluetooth, from Chrome or Edge.
 
-The page offers versions 1.5 (recommended) and 1.3. Over the original firmware it only installs 1.5, which lets you save the
-original first.
+The page offers the latest version, 1.6, and the way back to the original. Over the original firmware, it lets you save a
+copy of the original right after the installation: keep that file.
 
-The images in `firmware/` contain Telink's Bluetooth library, for which Telink states no licence, with its startup check
-modified. We have asked Telink about it; the images are not covered by the Apache licence and may have to be withdrawn.
+The image in `firmware/` contains Telink's Bluetooth library, for which Telink states no licence, with its startup check
+modified. We have asked Telink about it; the image is not covered by the Apache licence and may have to be withdrawn.
 
 Experimental: tested on one adapter, with Chromium on Linux only. A firmware that installs but doesn't start can only be
 repaired by opening the case. No warranty.
