@@ -2,9 +2,10 @@
 // What the page does with an adapter, without the page. Works on the real one and on fake.js's.
 import { inspect, packets } from "./image.js";
 export const BAUDS = { 9600: 2, 19200: 4, 38400: 5, 57600: 6, 115200: 7 };
-// BlueZ keeps the services of the previous firmware in its cache, and a page can't clear it.
+// BlueZ keeps the services of the previous firmware for 30 s after the last connection, and up to 5.82 at least loses those that
+// moved. Only versions before 1.7 have services at other places than the original firmware.
 const LINUX = /Linux/.test(globalThis.navigator?.userAgent ?? "") && !/Android/.test(navigator.userAgent) ?
-  " On Linux, first make the computer forget the adapter: “bluetoothctl devices” gives its address, then “bluetoothctl remove ADDRESS”." : "";
+  " On Linux, close this page for a minute, then open it and connect again." : "";
 export const AUTO_OFF = { 0: "Never", 10: "10 minutes", 30: "30 minutes", 60: "1 hour", 120: "2 hours" };
 export const sleep = ms => new Promise(r => setTimeout(r, ms));
 

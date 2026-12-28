@@ -1,9 +1,9 @@
 {
  "releases": [
   {
-   "version": "1.6",
-   "file": "bt425-kiss-1.6.bin",
-   "sha256": "d37f0976903f6f0670cefa9bc640f0243042c0e8fe35a9c6fbe7f0da0f886e31"
+   "version": "1.7",
+   "file": "bt425-kiss-1.7.bin",
+   "sha256": "5dbd313d6e1d333235a9ca90796912bd9aa69f88cf4cdf24dee736d26c7ce337"
   }
  ]
 }
