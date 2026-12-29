@@ -5,7 +5,7 @@
 Installs KISS over BLE firmware on the Telink version of the TIDRADIO Bluetooth programming adapter, saves its original
 firmware and puts it back, over Bluetooth, from Chrome or Edge.
 
-The page offers the latest version, 1.7, and the way back to the original. Over the original firmware, it lets you save a
+The page offers the latest version, 1.8, and the way back to the original. Over the original firmware, it lets you save a
 copy of the original right after the installation: keep that file.
 
 The image in `firmware/` contains Telink's Bluetooth library, for which Telink states no licence, with its startup check
@@ -20,6 +20,7 @@ For the JieLi version of the adapter, see [PACKET-P/tidradio-bl1-kiss](https://g
 
 - The original firmware can't be read before it is replaced: ours (1.5 or later) keeps it, and the page reads it back right after.
 - On Linux, if the page can't connect after an update from version 1.6 or older, close it for a minute, then connect again.
+- Versions before 1.8 cut KISS frames received from the radio after 72 bytes: update to 1.8.
 - To run it locally: `python3 -m http.server -b 127.0.0.1 8000`, then <http://localhost:8000>.
 
 ## Licence
